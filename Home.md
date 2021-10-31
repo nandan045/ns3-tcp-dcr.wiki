@@ -51,9 +51,9 @@ and base stations are not required to maintain any TCP related state information
 ## Use the following steps to build ns-3
 
 1) Configure and build the repository using the following commands:
- Configure ns3
+- Configure ns3
  - ./waf configure -d --enable-examples --enable-test
- Build ns3
+- Build ns3
  - ./waf
  
 ## References
