@@ -1,6 +1,6 @@
 # Welcome to the ns3-tcp-dcr wiki!
 
-## Delayed Congestion Response (DCR)
+## TCP - Delayed Congestion Response (TCP-DCR)
 
 The popularity of wireless networking has increased dramatically over the past few years. However, integrating high delay, high channel error wireless networks
 with existing wired networks still poses significant challenges to the research community. Incorporating end-to-end
