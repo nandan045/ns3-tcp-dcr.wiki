@@ -1,4 +1,4 @@
-### Welcome to the ns3-tcp-dcr wiki!
+# Welcome to the ns3-tcp-dcr wiki!
 
 ## Delayed Congestion Response (DCR)
 
