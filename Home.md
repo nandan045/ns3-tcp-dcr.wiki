@@ -52,9 +52,9 @@ and base stations are not required to maintain any TCP related state information
 
 1) Configure and build the repository using the following commands:
 - Configure ns3
- - ./waf configure -d --enable-examples --enable-test
+ ./waf configure -d --enable-examples --enable-test
 - Build ns3
- - ./waf
+ ./waf
  
 ## References
 1) TCP DCR paper IEEE   https://ieeexplore.ieee.org/document/1492363/ 
