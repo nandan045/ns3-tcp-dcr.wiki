@@ -2,44 +2,12 @@
 
 ## TCP - Delayed Congestion Response (TCP-DCR)
 
-The popularity of wireless networking has increased dramatically over the past few years. However, integrating high delay, high channel error wireless networks
-with existing wired networks still poses significant challenges to the research community. Incorporating end-to-end
-congestion control for wireless networks is one of the
-primary concerns. Considering that TCP is the most
-prevalent congestion control protocol used on the wired
-Internet, compatibility issues would necessitate its use on
-wireless networks as well. But, TCP was designed to work
-well in networks with low channel error rates and when
-used in wireless networks which are generally characterized by larger channel error rates, the losses due to channel
-errors also get treated as congestion losses, resulting in
-suboptimal performance.
+Nowadays, usage of wireless networks has dramatically increased. However, integrating high delay, high channel errors in wireless networks with existing wired networks still poses significant challenges to the research community. Implementing end to end congestion control in wireless networks is one of the major challenges.  TCP is the most prevalent congestion control protocol used on the wired Internet. There are many compatibility issues between TCP in wired and wireless networks . But, TCP was designed to work well in networks with low channel error rates and when used in wireless networks which are generally characterized by larger channel error rates, the losses due to channel errors also get treated as congestion losses, resulting in suboptimal performance.
 
-When both congestion losses and losses due to the
-transmission errors can occur, a simple solution would be
-to let the link-layer mechanisms recover the losses due to
-transmission errors and the transport protocol to recover the
-losses due to congestion. In order to maintain the segregation between the different layers of the TCP/IP stack, the
-link layer should not be required to know the semantics of
-the transport level protocol and the transport layer should
-not expect explicit notification about the type of the loss from
-the network layer. Based on these ideas and the additional
-requirement that the solution should be simple and
-incrementally deployable, in this assignment, we modify the existing tcp protocol in the ns3 source code to delay the congestion response.
+While both congestion losses and losses due to the transmission errors can occur. A solution to segregate the above two losses could be to allow the link-layer mechanisms to recuperate the losses due to transmission errors and the transport protocol to recover the losses due to congestion. To preserve the segregation among the exclusive layers of the TCP/IP stack, the link layer need not be required to realise the semantics of the transport level protocol and the transport layer must now not assume specific notification about the kind of the loss from the network layer. Primarily based on these thoughts and the additional requirement that the answer ought to be simple and incrementally deployable, in this assignment, we worked and modified the prevailing tcp protocol in the ns3 source code to detain the congestion response.
 
-TCP-DCR works in conjunction with a simple link-level
-protocol to provide the benefits of standard TCP implementations without the associated degradation in performance due to channel errors in wireless networks. In TCPDCR, the response to the receipt of duplicate acknowledgements (henceforth referred as dupacks) is delayed by a
-short bounded period . If the packet is recovered by link level retransmission before the end of the delay period 
-(indicated by the receipt of a cumulative acknowledgement
-acknowledging the lost packet), TCP-DCR proceeds as if the
-packet loss never occurred. However, if the packet is not
-recovered by link-level retransmission by the end of the
-delay period, TCP-DCR protocol triggers the congestion
-recovery algorithms of fast retransmission and recovery. By
-doing this, we effectively change the paradigm of TCP that
-all losses are due to congestion to the paradigm that all losses
-are due to channel errors for a period of Round Trip Time. It may be noted here
-that no changes need to be made for the TCP at the receiver
-and base stations are not required to maintain any TCP related state information.
+TCP-DCR works along with a simple link-level protocol to offer the advantages of standard TCP implementations without the associated degradation in performance in wireless networks which occur due to channel errors. In TCP-DCR, the reaction to the receipt of duplicate acknowledgements (henceforth referred as dupacks) is behind schedule through a brief bounded duration . If the packet is recovered by link-layer stage retransmission before the end of the delay period (indicated by means of the receipt of a cumulative acknowledgement acknowledging the loss packet). It proceeds further as if packet loss never happened. But if the packet isn't always recovered via link-level retransmission within delay duration, TCP-DCR protocol triggers the congestion restoration algorithms of fast retransmission and recovery processes. TCP DCR attempts to solve this issue. It increases the time at which fast retransmit/recovery algorithms are triggered by a time interval 𝜏. This gives a chance to the link layer to recover the lost packet if it is due to channel errors. If not it triggers the congestion algorithms. Because of increasing the time for triggering the congestion control algorithms, we are tring to differentiate between packet loss due to channel errors and packet loss due to congestion. So layer 4 and layer 3 of the tcp/ip stack are totally independent of one another. One of the main advantages of doing this is that we are not reducing the congestion window size for packet loss due to channel errors. Thereby increasing throughput and utilizing the bandwidth to the maximum extent. It may be mentioned right here that no adjustments need to be made for the TCP at the receiver and base stations are not required to hold any TCP related state data.
+
 
 ## Modifications in TCP  
 1) Note the time of arrival of dupack.
