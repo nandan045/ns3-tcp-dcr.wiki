@@ -24,8 +24,7 @@ the transport level protocol and the transport layer should
 not expect explicit notification about the type of the loss from
 the network layer. Based on these ideas and the additional
 requirement that the solution should be simple and
-incrementally deployable, in this paper, we propose Delayed
-Congestion Response TCP protocol (TCP-DCR).
+incrementally deployable, in this assignment, we modify the existing tcp protocol in the ns3 source code to delay the congestion response.
 
 TCP-DCR works in conjunction with a simple link-level
 protocol to provide the benefits of standard TCP implementations without the associated degradation in performance due to channel errors in wireless networks. In TCPDCR, the response to the receipt of duplicate acknowledgements (henceforth referred as dupacks) is delayed by a
@@ -38,6 +37,26 @@ delay period, TCP-DCR protocol triggers the congestion
 recovery algorithms of fast retransmission and recovery. By
 doing this, we effectively change the paradigm of TCP that
 all losses are due to congestion to the paradigm that all losses
-are due to channel errors for a period of . It may be noted here
+are due to channel errors for a period of Round Trip Time. It may be noted here
 that no changes need to be made for the TCP at the receiver
-and base stations are not required to maintain any TCP related state information
+and base stations are not required to maintain any TCP related state information.
+
+## Modifications in TCP  
+1) Note the time of arrival of dupack.
+2) Find the value of RTT and trigger the congestion control algorithm only when the packet is not retrieved by the receiver in the delayed time i.e. RTT ( Round Trip Time ).
+3) If the packet failure is due to channel errors, then recover the packet using link layer retransmission.
+4) If the packet is not recovered in the delayed time, then trigger congestion control algorithm. 
+
+
+## Use the following steps to build ns-3
+
+1) Configure and build the repository using the following commands:
+ Configure ns3
+ - ./waf configure -d --enable-examples --enable-test
+ Build ns3
+ - ./waf
+ 
+## References
+1) TCP DCR paper IEEE   https://ieeexplore.ieee.org/document/1492363/ 
+2) https://www.nsnam.org/
+3) https://www.nsnam.org/docs/models/html/tcp.html
