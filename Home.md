@@ -15,6 +15,13 @@ TCP-DCR works along with a simple link-level protocol to offer the advantages of
 3) If the packet failure is due to channel errors, then recover the packet using link layer retransmission.
 4) If the packet is not recovered in the delayed time, then trigger congestion control algorithm. 
 
+## STEPS FOR IMPLEMENTATION
+1) After understanding the concepts of TCP-DCR, refer the source code of ns3.
+2) tcp-option.h and tcp-option.cc files need changes, since we are adding additional feature to ns-3. To make comparison of TCP without DCR and TCP with DCR, adding dcr option is necessary.
+3) Refer tcp-socket.cc and tcp-socket.h files and understand all the modules and variables.
+4) Our main motto here is to delay the response of the sender to duplicate acknowledgements, so modify dupak() module in the tcp-socket-base.cc file. 
+5) Write a test script to make sure that the tcp-dcr feature is working fine.
+
 
 ## Use the following steps to build ns-3
 
