@@ -22,6 +22,19 @@ TCP-DCR works along with a simple link-level protocol to offer the advantages of
 4) Our main motto here is to delay the response of the sender to duplicate acknowledgements, so modify dupak() module in the tcp-socket-base.cc file. 
 5) Write a test script to make sure that the tcp-dcr feature is working fine.
 
+## Important points about DupAck () module in tcp-socket-base.cc
+1) There are 6 different congestion states in ns-3. They are:
+    -  CA_OPEN
+    -  CA_DISORDER
+    -  CA_RECOVERY
+    -  CA_CWR
+    -  CA_LOSS
+    -  CA_LAST_STATE
+    For more information about the congestion states, click [here](https://www.nsnam.org/doxygen/classns3_1_1_tcp_socket_state.html#a6fc313945a33d48fd60cbffe0c787b19).
+2) Different measures are taken after receiving dupack at any of the above congestion states.
+3) The only states that we are concerned with for adding dcr feature in the tcp is in CA_OPEN and CA_DISORDER.
+4) In the case of CA_OPEN, we initialize the re-transmission threshold time ( The time after which the re-transmission is started ). But in the case of CA_DISORDER, we check whether the dupacks count has reached the threshold, if so we trigger the re-transmission.
+
 
 ## Use the following steps to build ns-3
 
