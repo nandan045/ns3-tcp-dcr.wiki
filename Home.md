@@ -22,6 +22,19 @@ TCP-DCR works along with a simple link-level protocol to offer the advantages of
 4) Our main motto here is to delay the response of the sender to duplicate acknowledgements, so modify dupak() module in the tcp-socket-base.cc file. 
 5) Write a test script to make sure that the tcp-dcr feature is working fine.
 
+
+## FORMULA FOR DELAYED RESPONSE TIME
+
+  mdcrRetxThresh = mRetxThresh +  ((Window () * (m_rtt->GetEstimate ().GetMilliSeconds () * 1.0 / m_instRtt.GetMilliSeconds ()))/m_tcb->m_segmentSize)
+  
+  Window () - Limit the size of in-flight data by cwnd
+  m_rtt - Round Trip Time
+  m_instRtt - Instantaneous Round Trip Time
+  m_tcb->segmentSize - segment size
+
+  REFERENCE : TCP DCR paper IEEE   https://ieeexplore.ieee.org/document/1492363/ 
+
+
 ## Important points about DupAck () module in tcp-socket-base.cc
 1) There are 6 different congestion states in ns-3. They are:
     -  CA_OPEN
