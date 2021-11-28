@@ -15,7 +15,7 @@ TCP-DCR works along with a simple link-level protocol to offer the advantages of
 3) If the packet failure is due to channel errors, then recover the packet using link layer retransmission.
 4) If the packet is not recovered in the delayed time, then trigger congestion control algorithm. 
 
-## STEPS FOR IMPLEMENTATION
+## Steps for Implementation
 1) After understanding the concepts of TCP-DCR, refer the source code of ns3.
 2) tcp-option.h and tcp-option.cc files need changes, since we are adding additional feature to ns-3. To make comparison of TCP without DCR and TCP with DCR, adding dcr option is necessary.
 3) Refer tcp-socket.cc and tcp-socket.h files and understand all the modules and variables.
@@ -23,14 +23,22 @@ TCP-DCR works along with a simple link-level protocol to offer the advantages of
 5) Write a test script to make sure that the tcp-dcr feature is working fine.
 
 
-## FORMULA FOR DELAYED RESPONSE TIME
+## Study Material
+1) Understanding the concepts of Congestion control in TCP is vital for implementing Delayed Congestion Response. Click [here](https://www.geeksforgeeks.org/tcp-congestion-control/)
+2) To learn about TCP-Delayed Congestion Response. Click [here](https://cesg.tamu.edu/wp-content/uploads/2012/04/reddy_papers/dcr_net04.pdf)
+3) To learn about TCP models. Click [here](https://www.nsnam.org/docs/models/html/tcp.html)
+4) Understand all the modules in tcp-socket-base.h.
+5) To learn how to write test scripts, refer example scripts [ examples/tutorial/fifth.cc, examples/tutorial/third.cc, examples/wifi/wifi-tcp.cc ]
 
-  mdcrRetxThresh = mRetxThresh +  ((Window () * (m_rtt->GetEstimate ().GetMilliSeconds () * 1.0 / m_instRtt.GetMilliSeconds ()))/m_tcb->m_segmentSize)
+
+## Formula for Delayed Response Time
+
+  mdcrRetxThresh = mRetxThresh +  ((Window () * (m_rtt->GetEstimate ().GetMilliSeconds () * 1.0 / m_instRtt.GetMilliSeconds ()))/m_tcb->m_segmentSize) </br>
   
-  Window () - Limit the size of in-flight data by cwnd
-  m_rtt - Round Trip Time
-  m_instRtt - Instantaneous Round Trip Time
-  m_tcb->segmentSize - segment size
+  - Window () - Limit the size of in-flight data by cwnd </br>
+  - m_rtt - Round Trip Time </br>
+  - m_instRtt - Instantaneous Round Trip Time </br>
+  - m_tcb->segmentSize - segment size </br>
 
   REFERENCE : TCP DCR paper IEEE   https://ieeexplore.ieee.org/document/1492363/ 
 
@@ -43,7 +51,7 @@ TCP-DCR works along with a simple link-level protocol to offer the advantages of
     -  CA_CWR
     -  CA_LOSS
     -  CA_LAST_STATE
-    For more information about the congestion states, click [here](https://www.nsnam.org/doxygen/classns3_1_1_tcp_socket_state.html#a6fc313945a33d48fd60cbffe0c787b19).
+    <br>For more information about the congestion states, click [here](https://www.nsnam.org/doxygen/classns3_1_1_tcp_socket_state.html#a6fc313945a33d48fd60cbffe0c787b19).
 2) Different measures are taken after receiving dupack at any of the above congestion states.
 3) The only states that we are concerned with for adding dcr feature in the tcp is in CA_OPEN and CA_DISORDER.
 4) In the case of CA_OPEN, we initialize the re-transmission threshold time ( The time after which the re-transmission is started ). But in the case of CA_DISORDER, we check whether the dupacks count has reached the threshold, if so we trigger the re-transmission.
@@ -52,10 +60,18 @@ TCP-DCR works along with a simple link-level protocol to offer the advantages of
 ## Use the following steps to build ns-3
 
 1) Configure and build the repository using the following commands:
-- Configure ns3
  ./waf configure -d --enable-examples --enable-test
-- Build ns3
  ./waf
+2) Running test script to check the performance of TCP-DCR
+-  ./waf --run="scratch/tcp-dcr-script.cc <options>=value"
+ <br>available options:
+   - nWifi = Number of wifi STA devices
+   - tracing = Enable pcap tracing
+   - DCR = Enable DCR
+   - edt = EnergyDetectionThresholdThreshold energy of a received signal
+   EXAMPLE:
+    - ./waf --run="scratch/tcp-dcr-script.cc --dcr=false --edt=40.0 "
+    - ./waf --run="scratch/tcp-dcr-script.cc --dcr=true --edt=40.0 "
  
 ## References
 1) TCP DCR paper IEEE   https://ieeexplore.ieee.org/document/1492363/ 
